@@ -1,31 +1,20 @@
 
 package com.cronparser;
 
-import java.util.Scanner;
-
 public class Main {
 
     public static void main(String[] args) {
 
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("================================");
-        System.out.println("     CRON EXPRESSION PARSER");
-        System.out.println("================================");
-
-        System.out.println("\nEnter a cron expression:");
-        System.out.println("Example: */15 0 1,15 * 1-5 /usr/bin/find /home");
-
-        System.out.print("\nCron Expression: ");
-
-        String expression = scanner.nextLine();
+        if (args.length != 1) {
+            System.out.println("Usage:");
+            System.out.println(
+                "java -jar cron-expression-parser-1.0.0.jar \"<cron expression> <command>\"");
+            return;
+        }
 
         try {
+            CronResult result = CronParser.parse(args[0]);
 
-            // Parse the cron expression
-            CronResult result = CronParser.parse(expression);
-
-            // Display formatted output
             System.out.println("\nExpanded Cron Expression:");
             System.out.println("--------------------------------");
 
@@ -35,11 +24,7 @@ public class Main {
             System.out.println("Cron expression parsed successfully!");
 
         } catch (IllegalArgumentException e) {
-
-            System.out.println("\nError: " + e.getMessage());
-
-        } finally {
-            scanner.close();
+            System.out.println("Error: " + e.getMessage());
         }
     }
 }
